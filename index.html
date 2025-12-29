@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Curve | Spaced Repetition</title>
+    <meta name="description" content="Master any topic with scientifically proven spaced repetition schedules.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-layer" id="daily-bg"></div>
+    <div class="overlay"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <!-- Backup Button - Left Side -->
+            <div class="backup-wrapper header-left">
+                <button id="backupBtn" class="header-btn" aria-label="Backup & Restore" title="Backup & Restore">
+                    <span class="material-symbols-rounded">cloud_sync</span>
+                </button>
+                <div class="backup-menu" id="backupMenu" style="display: none;">
+                    <button class="backup-menu-item" id="exportBtn">
+                        <span class="material-symbols-rounded">download</span>
+                        Export Backup
+                    </button>
+                    <button class="backup-menu-item" id="importBtn">
+                        <span class="material-symbols-rounded">upload</span>
+                        Import Backup
+                    </button>
+                </div>
+                <input type="file" id="importFileInput" accept=".json" style="display: none;">
+            </div>
+
+            <div class="logo-wrapper">
+                <span class="material-symbols-rounded logo-icon">psychology</span>
+                <h1>Memory Curve</h1>
+            </div>
+            <p class="subtitle">Scientifically proven spaced repetition for long-term retention.</p>
+
+            <!-- Header Buttons - Right Side -->
+            <div class="header-buttons">
+                <button id="homeBtn" class="header-btn" aria-label="Home" title="Back to Home">
+                    <span class="material-symbols-rounded">home</span>
+                </button>
+
+                <button id="notificationBtn" class="header-btn notification-btn" aria-label="Notifications">
+                    <span class="material-symbols-rounded">notifications</span>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel" style="display: none;">
+            <div class="notification-header">
+                <h3>Pending Reviews</h3>
+                <button class="close-notification" id="closeNotification">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <div class="notification-content" id="notificationContent">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+
+        <section class="input-section">
+            <div class="input-group">
+                <input type="text" id="topicInput" placeholder=" " autocomplete="off">
+                <label for="topicInput">What are you learning today?</label>
+                <div class="input-highlight"></div>
+            </div>
+            <div class="button-group">
+                <button id="generateBtn" class="primary-btn">
+                    <span class="btn-text">Generate Schedule</span>
+                    <span class="material-symbols-rounded btn-icon">auto_awesome</span>
+                </button>
+                <button id="resetBtn" class="icon-btn" aria-label="Reset" title="Reset">
+                    <span class="material-symbols-rounded">restart_alt</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="preview-section" id="previewSection">
+            <div class="schedule-header">
+                <h2>Your Learning Path</h2>
+                <span class="schedule-meta" id="scheduleMeta"></span>
+            </div>
+            <div class="timeline" id="timeline">
+                <!-- Timeline items will be injected here -->
+            </div>
+        </section>
+
+        <section class="git-section" id="gitSection" style="display: none;">
+            <div class="schedule-header">
+                <h2>Revision History</h2>
+                <span class="schedule-meta">Upcoming & Past Revisions</span>
+            </div>
+            <div class="git-tree" id="gitTree">
+                <!-- Git tree items injected here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; <span id="year"></span> Memory Curve. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
